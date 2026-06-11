@@ -33,20 +33,20 @@ const LoginScreen: React.FC<Props> = ({ navigation }) => {
         setLoading(true);
         try {
             //Replace 'localhost' with your IP if testing on a real phone
-            const response = await axios.post('http://192.168.1.6:3000/login', {
-                email: email,
-                password: password
-            });
-            // const response = {
-            //     data: {
-            //         token: 'auth-token',
-            //         user: {
-            //             id: '123',
-            //             email: 'mail@mail.com',
-            //             name: 'Arati Maurya'
-            //         }
-            //     }
-            // }
+            // const response = await axios.post('http://192.168.1.6:3000/login', {
+            //     email: email,
+            //     password: password
+            // });
+            const response = {
+                data: {
+                    token: 'auth-token',
+                    user: {
+                        id: '123',
+                        email: 'mail@mail.com',
+                        name: 'Arati Maurya'
+                    }
+                }
+            }
             //Update  global state with the token and user data from server
             login(response.data.token, response.data.user || { email, name: "User"});
             navigation.replace('Profile', { userId: response.data.user.id || email });
